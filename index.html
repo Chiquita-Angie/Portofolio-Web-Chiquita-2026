@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiquita Angie Rahmadani Ca — Portofolio</title>
+<meta name="description" content="Portofolio Chiquita Angie Rahmadani Ca — Mahasiswa Sistem Informasi, Web Developer & UI/UX Designer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3ECA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- #penjelasan cursor-tag: Membungkus keseluruhan elemen custom cursor yang akan mengikuti kursor mouse bawaan. -->
+<div class="cursor-tag" id="cursorTag" aria-hidden="true">
+  <!-- #penjelasan cursor-arrow: Elemen SVG untuk ikon penunjuk (panah) pada custom cursor. -->
+  <svg class="cursor-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M2 2L17 8.5L9.8 10.2L7 17.5L2 2Z" fill="currentColor"/>
+  </svg>
+  <!-- #penjelasan cursor-label: Teks label yang muncul berdampingan dengan ikon kursor kustom. -->
+  <span class="cursor-label">Chiquita</span>
+</div>
+
+<!-- #penjelasan skip-link: Tautan aksesibilitas tersembunyi yang memungkinkan pengguna keyboard langsung menuju konten utama. -->
+<a class="skip-link" href="#konten">Lewati ke konten</a>
+
+<!-- #penjelasan top-nav: Wadah bagian navigasi utama (header) di atas halaman. -->
+<header class="top-nav" id="topNav">
+  <!-- #penjelasan container: Pembatas lebar maksimum untuk memusatkan tata letak konten di layar. -->
+  <!-- #penjelasan nav-inner: Pengatur tata letak flexbox untuk memposisikan logo, link navigasi, dan tombol secara sejajar. -->
+  <div class="container nav-inner">
+    <!-- #penjelasan brand: Kesatuan blok tautan untuk identitas merek atau logo website. -->
+    <a href="#top" class="brand">
+      <!-- #penjelasan brand-mark: Kotak inisial logo singkat. -->
+      <span class="brand-mark">CA</span>
+      <!-- #penjelasan brand-name: Nama lengkap merek atau pemilik portofolio. -->
+      <span class="brand-name">Chiquita&nbsp;Angie</span>
+    </a>
+
+    <!-- #penjelasan nav-links: Kelompok daftar link untuk navigasi antar bagian pada halaman. -->
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#organisasi">Organisasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <!-- #penjelasan nav-cta: Wadah untuk meletakkan tombol-tombol aksi utama (Call to Action) di navigasi. -->
+    <div class="nav-cta">
+      <!-- #penjelasan btn: Kelas dasar untuk gaya standar semua jenis tombol (padding, radius, kursor). -->
+      <!-- #penjelasan btn-secondary: Modifikasi tombol agar bergaya warna alternatif atau berbatas garis (outline). -->
+      <!-- #penjelasan btn-sm: Menyesuaikan ukuran tombol agar lebih kecil dari tombol normal. -->
+      <a href="https://www.linkedin.com/in/chiquita-angie-rahmadani-ca-790215329/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">LinkedIn</a>
+      <!-- #penjelasan btn-primary: Modifikasi tombol agar memiliki warna solid dan paling menonjol. -->
+      <a href="#kontak" class="btn btn-primary btn-sm">Hubungi Saya</a>
+    </div>
+
+    <!-- #penjelasan nav-toggle: Tombol "hamburger" untuk membuka/menutup navigasi khusus di tampilan perangkat mobile. -->
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileOverlay">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- #penjelasan mobile-overlay: Layar penuh yang menutupi konten untuk menampilkan menu pada perangkat mobile. -->
+<div class="mobile-overlay" id="mobileOverlay">
+  <nav aria-label="Navigasi mobile">
+    <a href="#tentang">Tentang</a>
+    <a href="#keahlian">Keahlian</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#organisasi">Organisasi</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+  <!-- #penjelasan mobile-overlay-cta: Wadah tombol aksi spesifik (Call to Action) saat berada dalam menu versi mobile. -->
+  <div class="mobile-overlay-cta">
+    <a href="https://www.linkedin.com/in/chiquita-angie-rahmadani-ca-790215329/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+    <a href="#kontak" class="btn btn-primary">Hubungi Saya</a>
+  </div>
+</div>
+
+<main id="konten">
+
+  <!-- #penjelasan section: Jarak (padding) atas-bawah standar yang digunakan di tiap blok besar halaman. -->
+  <!-- #penjelasan hero: Penyesuaian spesifik area pengenalan teratas (hero banner) di mana pengguna pertama mendarat. -->
+  <section class="section hero" id="top" data-cursor="accent">
+    <!-- #penjelasan hero-inner: Wadah perantara agar konten spesifik bagian hero mengikuti batas container. -->
+    <div class="container hero-inner" style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 24px;">
+
+      <div style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 115px; margin-bottom: 60px; width: 100%;">
+        
+        <div style="flex: 1.2; text-align: left;">
+          <!-- #penjelasan text-eyebrow: Teks pendahuluan kecil dengan gaya kapital (menyerupai alis) di atas judul utama. -->
+          <!-- #penjelasan reveal: Penanda untuk mengaktifkan animasi muncul (fade in/slide up) saat pengguna menggulir. -->
+          <p class="text-eyebrow reveal">Where ideas become, digital products.</p>
+          <!-- #penjelasan text-display-xl: Pengaturan ukuran teks (heading) berukuran ekstra besar. -->
+          <!-- #penjelasan hero-title: Kelas untuk gaya khusus dan spasi pada judul utama hero section. -->
+          <h1 class="text-display-xl hero-title reveal">CHIQUITA ANGIE<br>RAHMADANI'CA</h1>
+          <!-- #penjelasan text-body-lg: Mengubah font teks badan/paragraf menjadi sedikit lebih besar dan mudah dibaca. -->
+          <!-- #penjelasan hero-sub: Penataan gaya untuk deskripsi sekunder/subteks tepat di bawah judul hero. -->
+          <p class="text-body-lg hero-sub reveal">
+          Mahasiswa Sistem Informasi UPN&nbsp;"Veteran" Jawa Timur yang berfokus pada pengembangan aplikasi web dan digital product development.
+          Antusias menciptakan solusi digital yang menggabungkan teknologi, desain, dan pemahaman terhadap kebutuhan pengguna.
+          </p>
+          
+          <!-- #penjelasan hero-actions: Tempat berkumpulnya deretan tombol interaksi utama di dalam area hero. -->
+          <div class="hero-actions reveal">
+            <a href="#pengalaman" class="btn btn-primary">Lihat Pengalaman</a>
+            <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <!-- #penjelasan hero-frame-wrap: Membungkus visualisasi bingkai gambar agar posisinya stabil terhadap area teks kiri. -->
+        <div class="hero-frame-wrap" style="flex: 0 0 380px; width: 380px; flex-shrink: 0; position: relative; z-index: 2;">
+          <!-- #penjelasan frame: Bingkai kontainer dengan dekorasi (border, shadow) untuk membungkus foto. -->
+          <div class="frame" id="photoFrame" style="position: relative; width: 100%; height: 475px; background: #f9f9f9; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #eaeaea; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <!-- #penjelasan frame-tag: Label lencana kecil yang menempel sebagai informasi tambahan pada bingkai. -->
+            <!-- #penjelasan frame-tag-top: Penyesuaian agar posisi label berada secara absolut di bagian atas bingkai. -->
+            <span class="frame-tag frame-tag-top" style="position: absolute; top: 12px; left: 12px; font-size: 11px; font-family: monospace; background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); z-index: 10; color: #111;">Chiquita Angie</span>
+            
+            <!-- #penjelasan frame-photo: Pembungkus yang memastikan dimensi gambar tetap rapi (object-fit) di dalam elemen frame. -->
+            <div class="frame-photo" style="width: 100%; height: 100%; position: absolute; inset: 0;">
+              <!-- #penjelasan no-photo: Kelas fallback cadangan jika gambar gagal dimuat, ditambahkan oleh script `onerror`. -->
+              <img src="assets/foto chiqi.png" alt="Foto Chiquita Angie Rahmadani" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
+            </div>
+          </div>
+        </div>
+
+      </div> 
+
+      <!-- #penjelasan hero-facts: Daftar rangkuman/fakta cepat yang diletakkan menutupi area batas terbawah hero. -->
+      <dl class="hero-facts reveal" style="display: flex; justify-content: space-between; border-top: 1px solid #eaeaea; padding-top: 30px; margin: 0; list-style: none; width: 100%;">
+        <div>
+          <dt>Universitas</dt>
+          <dd>UPN "Veteran" Jawa Timur</dd>
+        </div>
+        <div>
+          <dt>Program Studi</dt>
+          <dd>S1 Sistem Informasi</dd>
+        </div>
+        <div>
+          <dt>IPK</dt>
+          <dd>3.6 / 4.0</dd>
+        </div>
+        <div>
+          <dt>Fokus</dt>
+          <dd>Web Dev &amp; UI/UX</dd>
+        </div>
+      </dl>
+
+    </div>
+  </section>
+
+  <!-- #penjelasan marquee-strip: Kontainer luar dengan batasan overflow untuk menciptakan lorong teks animasi berjalan. -->
+  <div class="marquee-strip" aria-hidden="true">
+    <!-- #penjelasan marquee-track: Jalur landasan tempat elemen teks digeser menggunakan keyframe animation. -->
+    <div class="marquee-track">
+      <!-- #penjelasan marquee-set: Kumpulan kombinasi kata yang akan diduplikasi otomatis agar animasi terkesan tanpa henti. -->
+      <span class="marquee-set">
+        <span>LARAVEL</span><span>·</span><span>PHP</span><span>·</span><span>HTML</span><span>·</span>
+        <span>CSS</span><span>·</span><span>TAILWIND CSS</span><span>·</span><span>BLADE TEMPLATE</span><span>·</span>
+        <span>MYSQL</span><span>·</span><span>SQLITE</span><span>·</span><span>FIGMA</span><span>·</span>
+        <span>WIREFRAMING</span><span>·</span><span>PROTOTYPING</span><span>·</span><span>USABILITY TESTING</span><span>·</span>
+      </span>
+      <span class="marquee-set">
+        <span>LARAVEL</span><span>·</span><span>PHP</span><span>·</span><span>HTML</span><span>·</span>
+        <span>CSS</span><span>·</span><span>TAILWIND CSS</span><span>·</span><span>BLADE TEMPLATE</span><span>·</span>
+        <span>MYSQL</span><span>·</span><span>SQLITE</span><span>·</span><span>FIGMA</span><span>·</span>
+        <span>WIREFRAMING</span><span>·</span><span>PROTOTYPING</span><span>·</span><span>USABILITY TESTING</span><span>·</span>
+      </span>
+    </div>
+  </div>
+
+  <section class="section" id="tentang" data-cursor="accent">
+    <div class="container">
+      <p class="text-eyebrow reveal">Tentang Saya</p>
+      <!-- #penjelasan text-display-lg: Pengaturan ukuran teks (heading) berukuran besar (Large) untuk judul sub-bagian. -->
+      <!-- #penjelasan section-title: Kelas tata letak spasi & margin yang diperuntukkan khusus untuk judul utama suatu bagian. -->
+      <h2 class="text-display-lg section-title reveal">Mengubah ide menjadi solusi yang dapat digunakan.</h2>
+      <!-- #penjelasan about-grid: Struktur CSS grid guna memecah layout menjadi dua sisi, teks di kiri & kartu fakta di kanan. -->
+      <div class="about-grid">
+        <!-- #penjelasan about-copy: Pengaturan gaya paragraf agar margin dan line-height optimal untuk deskripsi profil yang panjang. -->
+        <p class="text-body-lg about-copy reveal">
+        Saya adalah mahasiswa Sistem Informasi di UPN “Veteran” Jawa Timur yang memiliki ketertarikan pada pengembangan aplikasi web dan produk digital.
+        Saya menikmati proses memahami kebutuhan pengguna, merancang solusi, lalu mewujudkannya menjadi aplikasi yang fungsional dan mudah digunakan.
+        Melalui berbagai proyek, saya terus mengembangkan kemampuan dalam web development, UI/UX, dan pemanfaatan AI untuk menciptakan pengalaman digital yang lebih baik.
+        </p>
+        <!-- #penjelasan about-facts: Wadah kolom yang menampung kartu-kartu fakta kecil terpisah. -->
+        <div class="about-facts reveal">
+          <!-- #penjelasan fact-card: Kelas untuk komponen visual bentuk kotak yang menampung sepotong informasi singkat. -->
+          <div class="fact-card">
+            <!-- #penjelasan text-caption: Gaya ukuran font sangat kecil dan biasanya berwarna sedikit redup untuk label keterangan. -->
+            <span class="text-caption">LOKASI</span>
+            <!-- #penjelasan text-card-title: Gaya font judul (bold, berukuran sedang) untuk menekankan inti pesan di dalam kartu. -->
+            <span class="text-card-title">Surabaya, Indonesia</span>
+          </div>
+          <div class="fact-card">
+            <span class="text-caption">BAHASA</span>
+            <span class="text-card-title">Indonesia &amp; English</span>
+          </div>
+          <div class="fact-card">
+            <span class="text-caption">STATUS</span>
+            <span class="text-card-title">Terbuka untuk magang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="keahlian" data-cursor="accent">
+    <div class="container">
+      <!-- #penjelasan color-block: Wadah seksi membesar bersudut tumpul (border-radius) dengan pewarnaan latar belakang utuh. -->
+      <!-- #penjelasan color-block-cream: Variasi khusus elemen color-block dengan palet warna bernuansa terang/krem/beige. -->
+      <div class="color-block color-block-cream reveal">
+        <p class="text-eyebrow">Keahlian</p>
+        <!-- #penjelasan text-subhead: Teks sub-judul berukuran menengah ke besar, penengah antara judul utama dengan paragraf standar. -->
+        <!-- #penjelasan block-title: Pengaturan layout agar judul terpusat pada elemen yang terbungkus oleh kelas color-block. -->
+        <h2 class="text-subhead block-title">Berbagai teknologi dan keterampilan yang saya gunakan untuk mengubah ide menjadi aplikasi yang fungsional dan mudah digunakan.</h2>
+
+        <!-- #penjelasan skills-grid: Menggunakan CSS grid untuk menata dua pembagian antara hard skills dan soft skills. -->
+        <div class="skills-grid">
+          <!-- #penjelasan skills-group: Membungkus satu kategori keterampilan beserta isinya (judul grup dan list-nya). -->
+          <div class="skills-group">
+            <!-- #penjelasan skills-group-title: Mengatur margin bagian bawah judul sebelum memulai deretan tag/chip kemampuan. -->
+            <h3 class="text-card-title skills-group-title">Hard Skills</h3>
+            <!-- #penjelasan chip-list: Flexbox kontainer yang menjejerkan dan membungkus elemen (chip) agar rapi layaknya tag. -->
+            <ul class="chip-list">
+              <!-- #penjelasan chip: Tag/pil penanda berupa kotak melengkung berisi teks ringkas untuk keterampilan. -->
+              <!-- #penjelasan chip-rot-1: Varian dekoratif agar chip memiliki derajat rotasi miring secara acak (-1 atau +1 derajat). -->
+              <li class="chip chip-rot-1">PHP</li>
+              <!-- #penjelasan chip-rot-2: Varian dekoratif derajat kemiringan chip yang sedikit berbeda (-2 atau +2 derajat). -->
+              <li class="chip chip-rot-2">Laravel</li>
+              <li class="chip chip-rot-1">HTML</li>
+              <!-- #penjelasan chip-rot-3: Varian dekoratif untuk derajat kemiringan ketiga. -->
+              <li class="chip chip-rot-3">CSS</li>
+              <li class="chip chip-rot-2">Tailwind CSS</li>
+              <li class="chip chip-rot-1">Blade Template</li>
+              <li class="chip chip-rot-3">MySQL</li>
+              <li class="chip chip-rot-2">SQLite</li>
+              <li class="chip chip-rot-1">Figma</li>
+              <li class="chip chip-rot-3">Wireframing</li>
+              <li class="chip chip-rot-2">Prototyping</li>
+              <li class="chip chip-rot-1">User Flow</li>
+              <li class="chip chip-rot-3">Usability Testing</li>
+              <li class="chip chip-rot-2">VS Code</li>
+              <li class="chip chip-rot-1">GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skills-group">
+            <h3 class="text-card-title skills-group-title">Soft Skills</h3>
+            <ul class="chip-list">
+              <!-- #penjelasan chip-outline: Varian chip yang menggunakan warna latar transparan namun dibatasi garis batas luar (border). -->
+              <li class="chip chip-outline">Penyusunan Dokumen</li>
+              <li class="chip chip-outline">Administrasi Organisasi</li>
+              <li class="chip chip-outline">Koordinasi Kegiatan</li>
+              <li class="chip chip-outline">Kerja Sama Tim</li>
+              <li class="chip chip-outline">Problem Solving</li>
+              <li class="chip chip-outline">Manajemen Waktu</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pengalaman" data-cursor="accent">
+    <div class="container">
+      <p class="text-eyebrow reveal">Pengalaman Kerja</p>
+      
+      <h2 class="section-title reveal" style="font-size: 2.1rem; line-height: 1.5; max-width: 1000px; margin-bottom: 40px;">
+        Setiap proyek mencerminkan cara saya memahami masalah, merancang solusi, dan mewujudkannya menjadi produk digital.
+      </h2>
+
+      <!-- #penjelasan timeline: Komponen garis vertikal yang menghubungkan daftar progres berdasarkan runutan riwayat waktu. -->
+      <ol class="timeline">
+        
+        <!-- #penjelasan timeline-item: Satu anak entri di dalam linimasa yang mengandung tanggal dan penjelasan pekerjaan. -->
+        <li class="timeline-item reveal">
+          <!-- #penjelasan timeline-marker: Elemen grafis penyedia bulatan hiasan atau garis yang terletak berdekatan dengan tepi waktu. -->
+          <!-- #penjelasan timeline-date: Lokasi meletakkan label keterangan bulan/tahun dari sebuah riwayat. -->
+          <div class="timeline-marker"><span class="timeline-date text-caption">JUNI 2026</span></div>
+          
+          <a href="https://github.com/Chiquita-Angie/mote-ai.git" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; margin-bottom: 40px;">
+            <!-- #penjelasan pricing-card: (Walau bernama 'pricing', komponen digunakan kembali) Kotak kartu desain bersih untuk membungkus konten. -->
+            <!-- #penjelasan timeline-card: Penyesuaian padding atau garis tepi spesifik bagi komponen card yang berada di dalam timeline. -->
+            <div class="pricing-card timeline-card" style="transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+              <!-- #penjelasan timeline-card-head: Area kepala kartu untuk memadukan ikon/logo perusahaan dengan judul profesi. -->
+              <div class="timeline-card-head" style="display: flex; align-items: center; gap: 16px; margin-bottom: 4px;">
+                <div style="width: 56px; height: 56px; flex-shrink: 0; background: #ffffff; border-radius: 12px; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; border: 1px solid #f0f0f0;">
+                  <img src="assets/mote-logo.png" alt="Logo Mote AI" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <div>
+                  <h3 class="text-card-title" style="margin-bottom: 4px;">Web Developer</h3>
+                  <!-- #penjelasan timeline-company: Label gaya abu-abu terang khusus untuk penamaan organisasi atau instansi di linimasa. -->
+                  <span class="text-body-sm timeline-company">Mote AI &nbsp;↗</span>
+                </div>
+              </div>
+              <!-- #penjelasan bullet-list: Daftar bertitik dengan pengaturan margin standar guna menjabarkan poin deskripsi tugas. -->
+              <ul class="text-body-sm bullet-list" style="margin-top: 16px;">
+                <li>Mengembangkan aplikasi notulensi &amp; manajemen rapat berbasis Laravel.</li>
+                <li>Membangun fitur CRUD data rapat: pembahasan, keputusan, action items, PIC, deadline, dan status tugas.</li>
+                <li>Bekerja dengan Laravel, PHP, SQLite, Blade Template, Tailwind CSS, dan Vite.</li>
+                <li>Mengintegrasikan Grok AI untuk ringkasan rapat &amp; pesan follow-up otomatis.</li>
+              </ul>
+            </div>
+          </a>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-marker"><span class="timeline-date text-caption">APR–JUN 2026</span></div>
+          
+          <a href="https://github.com/Chiquita-Angie/WebsiteConnectIn-main.git" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; margin-bottom: 40px;">
+            <div class="pricing-card timeline-card" style="transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+              <div class="timeline-card-head" style="display: flex; align-items: center; gap: 16px; margin-bottom: 4px;">
+                <div style="width: 56px; height: 56px; flex-shrink: 0; background: #ffffff; border-radius: 12px; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; border: 1px solid #f0f0f0;">
+                  <img src="assets/logo connect.in.png" alt="Logo Connect.in" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <div>
+                  <h3 class="text-card-title" style="margin-bottom: 4px;">Frontend Developer &amp; UI/UX Designer</h3>
+                  <span class="text-body-sm timeline-company">Connect.in &nbsp;↗</span>
+                </div>
+              </div>
+              <ul class="text-body-sm bullet-list" style="margin-top: 16px;">
+                <li>Merancang platform pencarian partner lomba untuk mahasiswa UPN "Veteran" Jawa Timur.</li>
+                <li>Membuat desain &amp; prototype Figma: pencarian, profil, message, project board, notifikasi, info lomba.</li>
+                <li>Menyusun user flow dan menjalankan usability testing untuk mengevaluasi kemudahan pakai.</li>
+              </ul>
+            </div>
+          </a>
+        </li>
+
+        <li class="timeline-item reveal">
+          <div class="timeline-marker"><span class="timeline-date text-caption">DES 2025</span></div>
+          
+          <a href="https://www.figma.com/proto/2xrwoVVosT1AX78iMS9Gga/UI-BOSBIS?node-id=61-2348" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; margin-bottom: 40px;">
+            <div class="pricing-card timeline-card" style="transition: transform 0.3s ease; cursor: pointer;" onmouseover="this.style.transform='translateY(-6px)';" onmouseout="this.style.transform='translateY(0)';">
+              <div class="timeline-card-head" style="display: flex; align-items: center; gap: 16px; margin-bottom: 4px;">
+                <div style="width: 56px; height: 56px; flex-shrink: 0; background: #ffffff; border-radius: 12px; padding: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; border: 1px solid #f0f0f0;">
+                  <img src="assets/logo bosbis.png" alt="Logo BosBis Surabaya" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <div>
+                  <h3 class="text-card-title" style="margin-bottom: 4px;">UI/UX Designer</h3>
+                  <span class="text-body-sm timeline-company">BosBis Surabaya &nbsp;↗</span>
+                </div>
+              </div>
+              <ul class="text-body-sm bullet-list" style="margin-top: 16px;">
+                <li>Merancang prototype aplikasi transportasi bus: rute, jadwal, dan pelacakan bus.</li>
+                <li>Menyusun empathy map, user persona, user journey map, dan user flow.</li>
+                <li>Membangun high-fidelity prototype menggunakan Figma.</li>
+              </ul>
+            </div>
+          </a>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+<section class="section" id="organisasi" data-cursor="accent">
+    <div class="container">
+      <div class="color-block color-block-cream reveal">
+        <p class="text-eyebrow">Pengalaman Organisasi &amp; Kepanitiaan</p>
+        <h2 class="text-subhead block-title">Di luar kelas, saya juga sering mengurus administrasi &amp; koordinasi acara.</h2>
+
+        <!-- #penjelasan org-grid: Pengelola sistem grid responsif yang membungkus kumpulan kartu riwayat berorganisasi. -->
+        <div class="org-grid">
+          
+          <!-- KOTAK 1: Sekretaris Bidang -->
+          <!-- #penjelasan org-card: Kotak kartu satuan untuk menjabarkan jabatan satu pengalaman organisasi yang pernah diikuti. -->
+          <div class="org-card">
+            <!-- #penjelasan link-foto: Membungkus gambar agar menjadi tombol yang mengarah ke LinkedIn di tab baru. -->
+            <a href="https://www.linkedin.com/in/chiquita-angie-rahmadani-ca-790215329/" target="_blank" rel="noopener noreferrer" style="display: block; overflow: hidden; border-radius: 8px; margin-bottom: 20px;">
+              <img src="assets/sekertaris lugri.jpeg" alt="Kunjungi LinkedIn Chiquita" style="width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+            </a>
+            
+            <span class="text-caption">MARET — SEKARANG</span>
+            <h3 class="text-card-title">Sekretaris Bidang Hubungan Luar Negeri</h3>
+            <!-- #penjelasan org-name: Gaya warna teks abu-abu yang disematkan untuk nama dewan instansi atau panitia. -->
+            <p class="text-body-sm org-name">BEM Fakultas Ilmu Komputer, UPN Jatim</p>
+            <ul class="text-body-sm bullet-list">
+              <li>Mengelola dokumen administrasi bidang, notulensi rapat, dan arsip koordinasi.</li>
+              <li>Menyusun agenda kerja &amp; timeline kegiatan kolaborasi eksternal.</li>
+            </ul>
+          </div>
+
+          <!-- KOTAK 2: Steering Committee -->
+          <div class="org-card">
+            <!-- #penjelasan link-foto: Membungkus gambar agar menjadi tombol yang mengarah ke LinkedIn di tab baru. -->
+            <a href="https://www.linkedin.com/posts/chiquita-angie-rahmadani-ca-790215329_saya-bersyukur-telah-menyelesaikan-salah-activity-7465406026142453761-iQY_?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFLKnxwBXGZQCT3FyuEN29ZxkP7X0Tu42yw" target="_blank" rel="noopener noreferrer" style="display: block; overflow: hidden; border-radius: 8px; margin-bottom: 20px;">
+              <img src="assets/sc pemira.jpg" alt="Kunjungi LinkedIn Chiquita" style="width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+            </a>
+
+            <span class="text-caption">FEB — MAR 2026</span>
+            <h3 class="text-card-title">Steering Committee</h3>
+            <p class="text-body-sm org-name">PEMIRA FASILKOM 2026</p>
+            <ul class="text-body-sm bullet-list">
+              <li>Mengawasi pelaksanaan rangkaian Pemilihan Umum Raya Fakultas.</li>
+              <li>Terlibat dalam monitoring, pengambilan keputusan strategis, dan evaluasi.</li>
+            </ul>
+          </div>
+
+          <!-- KOTAK 3: Sekretaris Divisi -->
+          <div class="org-card">
+            <!-- #penjelasan link-foto: Membungkus gambar agar menjadi tombol yang mengarah ke LinkedIn di tab baru. -->
+            <a href="https://www.linkedin.com/posts/chiquita-angie-rahmadani-ca-790215329_edisi-2025-menjadi-salah-satu-pengalaman-activity-7465415670990745601-UZGY?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFLKnxwBXGZQCT3FyuEN29ZxkP7X0Tu42yw" target="_blank" rel="noopener noreferrer" style="display: block; overflow: hidden; border-radius: 8px; margin-bottom: 20px;">
+              <img src="assets/sekertaris edisi.jpeg" alt="Kunjungi LinkedIn Chiquita" style="width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+            </a>
+
+            <span class="text-caption">SEPTEMBER 2025</span>
+            <h3 class="text-card-title">Sekretaris Divisi Senior Pendamping</h3>
+            <p class="text-body-sm org-name">EDISI 2025</p>
+            <ul class="text-body-sm bullet-list">
+              <li>Membantu administrasi divisi, pendataan peserta, dan koordinasi internal.</li>
+              <li>Mendampingi mahasiswa baru selama rangkaian kegiatan.</li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontak" data-cursor="accent">
+    <div class="container">
+      <!-- #penjelasan color-block-secondary: Varian tampilan blok membesar dengan skema warna kontras atau gelap/aksen solid. -->
+      <div class="color-block color-block-secondary reveal">
+        <p class="text-eyebrow">Kontak</p>
+        <h2 class="text-subhead block-title">
+          Mari terhubung. Baik untuk proyek, maupun sekadar bertukar ide tentang Laravel, UI/UX, atau pengembangan web.
+        </h2>
+
+        <!-- #penjelasan contact-grid: Mengorganisasi dua ruas berdampingan: porsi informasi email/tautan di kiri dan form di kanan. -->
+        <div class="contact-grid">
+          <!-- #penjelasan contact-info: Susunan pembungkus vertikal menampung ikon-ikon teks akses menghubungi kreator. -->
+          <div class="contact-info">
+            <!-- #penjelasan contact-row: Komponen baris flexbox mendatar yang menyandingkan grafis ikon dengan satu baris teks. -->
+            <a class="contact-row" href="mailto:chiquita.angierc@gmail.com">
+              <!-- #penjelasan contact-icon: Area ruang persegi yang dikhususkan melingkupi kode SVG pemanis info kontak. -->
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3V6Z" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <!-- #penjelasan text-body-sm: Penyetelan font paragraf dengan dimensi kecil untuk data yang bertebaran. -->
+              <span class="text-body-sm">chiquita.angierc@gmail.com</span>
+            </a>
+            <a class="contact-row" href="tel:+6281257087916">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <span class="text-body-sm">+62 812-5708-7916</span>
+            </a>
+            <a class="contact-row" href="https://www.linkedin.com/in/chiquita-angie-rahmadani-ca-790215329/" target="_blank" rel="noopener">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10.5v6M7.5 7.8v.01M12 16.5v-3.7c0-1.3.9-2.3 2.2-2.3 1.3 0 2.3 1 2.3 2.3v3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="text-body-sm">linkedin.com/in/chiquita-angie</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- #penjelasan footer: Area pijakan dokumen penutup posisi terbawah atau biasa berisi rekap daftar referensi halaman situs. -->
+<footer class="footer">
+  <!-- #penjelasan footer-inner: Menjamin keseimbangan rasio pembagian dua kelompok area kaki (merek logo di kiri & sitemap navigasi di sisi sebaliknya). -->
+  <div class="container footer-inner">
+    <!-- #penjelasan footer-brand: Area alokasi fokus brand dan subjudul profil yang ada pada bagian penutup bawah. -->
+    <div class="footer-brand">
+      <!-- #penjelasan footer-word: Pengubah rupa elemen teks nama penulis berukuran jumbo yang mengakhiri situs halaman ini. -->
+      <span class="text-display-lg footer-word">Chiquita Angie</span>
+      <!-- #penjelasan footer-tag: Teks kutipan profesi yang melekat pada ujung nama pameran identitas kaki situs. -->
+      <p class="text-body-sm footer-tag">Web Developer &amp; UI/UX Designer — Surabaya, Indonesia.</p>
+    </div>
+
+    <!-- #penjelasan footer-cols: Kontainer formasi lajur-lajur untuk menjejerkan tautan referensi tambahan dengan metode layout grid. -->
+    <div class="footer-cols">
+      <!-- #penjelasan footer-col: Lajur individu yang memisahkan antara bagian navigasi dan kontak media link situs vertikal. -->
+      <div class="footer-col">
+        <span class="text-caption">NAVIGASI</span>
+        <a href="#tentang">Tentang</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#organisasi">Organisasi</a>
+      </div>
+      <div class="footer-col">
+        <span class="text-caption">KONTAK</span>
+        <a href="mailto:chiquita.angierc@gmail.com">chiquita.angierc@gmail.com</a>
+        <a href="tel:+6281257087916">+62 812-5708-7916</a>
+        <a href="https://www.linkedin.com/in/chiquita-angie-rahmadani-ca-790215329/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <!-- #penjelasan footer-bottom: Pita hak cipta penutup sejati di pangkal terbawah dokumen. -->
+  <div class="container footer-bottom">
+    <span class="text-caption">© <span id="year">2026</span> CHIQUITA ANGIE RAHMADANI CA</span>
+    <span class="text-caption">DIBANGUN DENGAN HTML, CSS &amp; JAVASCRIPT</span>
+  </div>
+</footer>
+
+<!-- #penjelasan btn-icon: Tombol berukuran presisi rata tengah dengan pemangkasan padding khusus bagi elemen logo/ikon dalam (tanpa teks tulisan). -->
+<!-- #penjelasan back-to-top: Lokasi elemen navigasi mengambang mutlak pendorong pergerakan luncur memutar pandangan seketika menuju puncak halaman. -->
+<button class="btn-icon back-to-top" id="backToTop" aria-label="Kembali ke atas">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
