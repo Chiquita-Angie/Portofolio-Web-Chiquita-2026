@@ -20,7 +20,7 @@
     <path d="M2 2L17 8.5L9.8 10.2L7 17.5L2 2Z" fill="currentColor"/>
   </svg>
   <!-- #penjelasan cursor-label: Teks label yang muncul berdampingan dengan ikon kursor kustom. -->
-  <span class="cursor-label">Chiquita</span>
+  <span class="cursor-label">Portofolio Chiquita</span>
 </div>
 
 <!-- #penjelasan skip-link: Tautan aksesibilitas tersembunyi yang memungkinkan pengguna keyboard langsung menuju konten utama. -->
@@ -83,52 +83,40 @@
 
 <main id="konten">
 
-  <!-- #penjelasan section: Jarak (padding) atas-bawah standar yang digunakan di tiap blok besar halaman. -->
-  <!-- #penjelasan hero: Penyesuaian spesifik area pengenalan teratas (hero banner) di mana pengguna pertama mendarat. -->
+<!-- ==================== HERO SECTION FIX RESPONSIVE ==================== -->
   <section class="section hero" id="top" data-cursor="accent">
-    <!-- #penjelasan hero-inner: Wadah perantara agar konten spesifik bagian hero mengikuti batas container. -->
     <div class="container hero-inner" style="max-width: 1200px; width: 100%; margin: 0 auto; padding: 0 24px;">
 
-      <div style="display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 115px; margin-bottom: 60px; width: 100%;">
+      <!-- PENGATURAN BARIS: flex-wrap diaktifkan dan gap disesuaikan agar tidak meluber -->
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; margin-bottom: 60px; width: 100%;">
         
-        <div style="flex: 1.2; text-align: left;">
-          <!-- #penjelasan text-eyebrow: Teks pendahuluan kecil dengan gaya kapital (menyerupai alis) di atas judul utama. -->
-          <!-- #penjelasan reveal: Penanda untuk mengaktifkan animasi muncul (fade in/slide up) saat pengguna menggulir. -->
+        <!-- TEKS KIRI: Menggunakan min-width agar teks otomatis bungkus saat layar mengecil -->
+        <div style="flex: 1.2; min-width: 280px; text-align: left;">
           <p class="text-eyebrow reveal">Where ideas become, digital products.</p>
-          <!-- #penjelasan text-display-xl: Pengaturan ukuran teks (heading) berukuran ekstra besar. -->
-          <!-- #penjelasan hero-title: Kelas untuk gaya khusus dan spasi pada judul utama hero section. -->
-          <h1 class="text-display-xl hero-title reveal">CHIQUITA ANGIE<br>RAHMADANI'CA</h1>
-          <!-- #penjelasan text-body-lg: Mengubah font teks badan/paragraf menjadi sedikit lebih besar dan mudah dibaca. -->
-          <!-- #penjelasan hero-sub: Penataan gaya untuk deskripsi sekunder/subteks tepat di bawah judul hero. -->
-          <p class="text-body-lg hero-sub reveal">
-          Mahasiswa Sistem Informasi UPN&nbsp;"Veteran" Jawa Timur yang berfokus pada pengembangan aplikasi web dan digital product development.
-          Antusias menciptakan solusi digital yang menggabungkan teknologi, desain, dan pemahaman terhadap kebutuhan pengguna.
+          <h1 class="text-display-xl hero-title reveal" style="font-size: clamp(32px, 5vw, 86px); word-break: break-word; line-height: 1.1;">CHIQUITA ANGIE<br>RAHMADANI'CA</h1>
+          <p class="text-body-lg hero-sub reveal" style="margin-bottom: 24px;">
+            Mahasiswa Sistem Informasi UPN "Veteran" Jawa Timur yang berfokus pada pengembangan aplikasi web dan digital product development.
+            Antusias menciptakan solusi digital yang menggabungkan teknologi, desain, dan pemahaman terhadap kebutuhan pengguna.
           </p>
           
-          <!-- #penjelasan hero-actions: Tempat berkumpulnya deretan tombol interaksi utama di dalam area hero. -->
           <div class="hero-actions reveal">
             <a href="#pengalaman" class="btn btn-primary">Lihat Pengalaman</a>
             <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
           </div>
         </div>
 
-        <!-- #penjelasan hero-frame-wrap: Membungkus visualisasi bingkai gambar agar posisinya stabil terhadap area teks kiri. -->
-        <div class="hero-frame-wrap" style="flex: 0 0 380px; width: 380px; flex-shrink: 0; position: relative; z-index: 2;">
-          <!-- #penjelasan frame: Bingkai kontainer dengan dekorasi (border, shadow) untuk membungkus foto. -->
-          <div class="frame" id="photoFrame" style="position: relative; width: 100%; height: 475px; background: #f9f9f9; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #eaeaea; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
-            <!-- #penjelasan frame-tag: Label lencana kecil yang menempel sebagai informasi tambahan pada bingkai. -->
-            <!-- #penjelasan frame-tag-top: Penyesuaian agar posisi label berada secara absolut di bagian atas bingkai. -->
+        <!-- FOTO KANAN: Menggunakan aspect-ratio elastis agar fotonya mengecil otomatis mengikuti ukuran layar browser -->
+        <div class="hero-frame-wrap" style="flex: 1; max-width: 380px; min-width: 260px; position: relative; z-index: 2; margin: 0 auto;">
+          <div class="frame" id="photoFrame" style="position: relative; width: 100%; aspect-ratio: 4/5; background: #f9f9f9; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #eaeaea; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
             <span class="frame-tag frame-tag-top" style="position: absolute; top: 12px; left: 12px; font-size: 11px; font-family: monospace; background: white; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); z-index: 10; color: #111;">Chiquita Angie</span>
             
-            <!-- #penjelasan frame-photo: Pembungkus yang memastikan dimensi gambar tetap rapi (object-fit) di dalam elemen frame. -->
             <div class="frame-photo" style="width: 100%; height: 100%; position: absolute; inset: 0;">
-              <!-- #penjelasan no-photo: Kelas fallback cadangan jika gambar gagal dimuat, ditambahkan oleh script `onerror`. -->
               <img src="assets/foto chiqi.png" alt="Foto Chiquita Angie Rahmadani" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.style.display='none'; this.parentElement.classList.add('no-photo');">
             </div>
           </div>
         </div>
 
-      </div> 
+      </div>
 
       <!-- #penjelasan hero-facts: Daftar rangkuman/fakta cepat yang diletakkan menutupi area batas terbawah hero. -->
       <dl class="hero-facts reveal" style="display: flex; justify-content: space-between; border-top: 1px solid #eaeaea; padding-top: 30px; margin: 0; list-style: none; width: 100%;">

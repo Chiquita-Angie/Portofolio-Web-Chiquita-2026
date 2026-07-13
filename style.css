@@ -433,19 +433,46 @@ h1,h2,h3,p,dl,dd{ margin:0; }
 .gpa-bar-fill.is-filled{ width:var(--gpa-target); }
 
 /* =========================================================
-   Organizations
+   Organizations & Responsive Photo Link
    ========================================================= */
-.org-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-lg); }
-.org-card{
+.org-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-lg); }
+.org-card {
   background:var(--color-canvas); border-radius:var(--radius-md);
   padding:var(--space-lg); display:flex; flex-direction:column; gap:var(--space-xs);
+  overflow:hidden;
 }
 .org-card .text-caption{ color:#6b6b6b; }
 .org-name{ color:#555; margin-bottom:var(--space-xs); }
 .org-card .bullet-list{ margin-top:var(--space-xs); }
 
-@media (max-width:960px){ .org-grid{ grid-template-columns:1fr 1fr; } }
-@media (max-width:640px){ .org-grid{ grid-template-columns:1fr; } }
+/* KELAS BARU: Untuk membungkus link foto LinkedIn agar responsif sempurna */
+.org-img-link {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Menjaga foto tetap proporsional di layar apapun */
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-md);
+}
+.org-img-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.org-img-link:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width:960px){ 
+  .org-grid{ grid-template-columns:1fr 1fr; gap:var(--space-md); } 
+}
+@media (max-width:640px){ 
+  .org-grid{ grid-template-columns:1fr; gap:var(--space-md); }
+  .org-card{ padding:var(--space-md); } /* Mengecilkan padding kartu di HP agar ruang teks lebih lega */
+  .org-img-link { aspect-ratio: 2 / 1; } /* Membuat foto sedikit lebih pas di layar memanjang HP */
+}
 
 /* =========================================================
    Contact
