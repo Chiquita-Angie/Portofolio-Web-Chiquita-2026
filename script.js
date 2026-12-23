@@ -424,6 +424,46 @@
   window.addEventListener('pointermove', trackPointer, { passive: true });
   window.addEventListener('pointerdown', trackPointer, { passive: true });
 
+  const soapLayer = document.createElement('div');
+  soapLayer.className = 'soap-layer';
+  soapLayer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(soapLayer);
+  // percikan air + cincin kejut saat gelembung meletus
+  const splash = (cx, cy, size) => {
+    if (reduceMotion) return;
+    const ring = document.createElement('div');
+    ring.className = 'soap-ring';
+    ring.style.width = ring.style.height = size + 'px';
+    ring.style.left = (cx - size / 2) + 'px'; ring.style.top = (cy - size / 2) + 'px';
+    soapLayer.appendChild(ring);
+    ring.animate([{ transform: 'scale(.7)', opacity: 0.95 }, { transform: 'scale(2)', opacity: 0 }], { duration: 300, easing: 'ease-out' }).onfinish = () => ring.remove();
+    const n = 9 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('div');
+      const sz = rand(3, 8);
+      d.className = 'soap-drop';
+      d.style.width = d.style.height = sz + 'px';
+      d.style.left = (cx - sz / 2) + 'px'; d.style.top = (cy - sz / 2) + 'px';
+      soapLayer.appendChild(d);
+      const a = (i / n) * Math.PI * 2 + rand(-0.25, 0.25), dist = size * rand(0.7, 1.5) + rand(8, 26);
+      const dx = Math.cos(a) * dist, dy = Math.sin(a) * dist;
+      d.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx.toFixed(1)}px, ${(dy + 6).toFixed(1)}px) scale(1)`, opacity: 0.95, offset: 0.55 },
+        { transform: `translate(${(dx * 1.1).toFixed(1)}px, ${(dy + 30).toFixed(1)}px) scale(.3)`, opacity: 0 }
+      ], { duration: rand(420, 620), easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => d.remove();
+    }
+  };
+  // gelembung bisa dipencet: langsung meletus
+  soapLayer.addEventListener('pointerdown', (e) => {
+    const o = e.target.closest && e.target.closest('.soap-bubble')?._b;
+    if (!o) return;
+    e.preventDefault();
+    const bb = o.d.getBoundingClientRect();
+    splash(bb.left + bb.width / 2, bb.top + bb.height / 2, bb.width);
+    if (o.amb) { if (o.pop === undefined) o.pop = 0; } else o.life = Math.min(o.life, o.age);
+  });
+
   document.querySelectorAll('.chubby').forEach((el) => {
     const full = el.classList.contains('chubby-full');
     const bubble = el.querySelector('.chubby-bubble');
@@ -441,13 +481,26 @@
     const turn = (n, a, x, y) => n && n.setAttribute('transform', `rotate(${a.toFixed(2)} ${x} ${y})`);
 
     let mode = 'idle', x = 0, y = 0, vx = 0, vy = 0, t = rand(0, 9);
-    let until = 0, blinkAt = 1, act = '', actEnd = 0, nextAct = 1.2, nextTalk = 5, glanceX = 0, glanceY = 0;
+    let petScore = 0, petUntil = 0, petLean = 0, petLine = 0, nextHeart = 0, hearts = [], actStart = 0, wandOp = 0, nextBub = 0, bubs = [], until = 0, blinkAt = 1, act = '', actEnd = 0, nextAct = 1.2, nextTalk = 5, glanceX = 0, glanceY = 0;
     let grab = null, dragged = false, samples = [], bubbleW = 0, last = 0, running = false, frame = 0;
 
+    const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+    let asleep = darkMQ.matches;
+    el.classList.toggle('is-sleep', asleep);
+    const setSleep = (on) => {
+      if (on === asleep) return;
+      asleep = on; el.classList.toggle('is-sleep', on);
+      if (on) { if (mode === 'tour') mode = 'walk'; act = ''; actEnd = 0; until = 0; petUntil = 0; mood('sleep'); say('Zzz…'); }
+      else { mood(''); say('Hoaam~ selamat pagi!'); act = 'wave'; actStart = t; actEnd = t + 2; nextAct = t + 4; nextTalk = t + 3.5; glanceX = 0; glanceY = 0; }
+    };
+    (darkMQ.addEventListener ? darkMQ.addEventListener('change', (e) => setSleep(e.matches)) : darkMQ.addListener((e) => setSleep(e.matches)));
     const mood = (m) => { if (el.dataset.mood !== m) el.dataset.mood = m; };
     const say = (text) => { if (bubble) { bubble.textContent = text; bubbleW = bubble.offsetWidth; } };
     // celoteh: [teks, gerakan]
     const lines = [
+      ['Hai! Gimana proyekku, keren kan?', 'wave'],
+      ['Aku bikin web ini sendiri, lho!', 'flex'],
+      ['Ini emailku, hubungi aku ya!', 'email'],
       ['Aku bisa bikin web Laravel, lho!', 'flex'],
       ['Lagi santai nih sekarang~', 'santai'],
       ['11 sertifikat Dicoding, selesai!', 'hop'],
@@ -463,9 +516,24 @@
       ['Yuk, ngobrol lewat email!', 'wave']
     ];
     let lineIndex = 0;
+    // jalan ke alamat email di kolom kontak, lalu menunjuknya
+    let tourStage = 0, tourAt = 0, tourStart = 0, tourDx0 = 0, tourGreet = false, tourSaid2 = false, firstTour = true;
+    const tourTarget = () => {
+      const m = document.querySelector('.contact-row[href^="mailto"] .text-body-sm');
+      const mr = m && m.getBoundingClientRect();
+      return mr && mr.width ? mr : null;
+    };
+    const startTour = (greet) => {
+      if (asleep || mode !== 'idle' || !tourTarget()) return false;
+      mode = 'tour'; tourStage = 0; nextTalk = t + 60; tourStart = t; tourDx0 = 0; tourGreet = !!greet; tourSaid2 = false;
+      say(greet ? 'Hai! Gimana proyekku, keren kan?' : 'Sebentar ya~');
+      return true;
+    };
     const talk = (power) => {
+      if (firstTour && full) { firstTour = false; if (!reduceMotion && startTour(true)) return; }
       const [text, move] = lines[lineIndex++ % lines.length];
-      say(text);
+      if (move === 'email' && full && !reduceMotion && startTour(false)) return;
+      say(move === 'email' ? 'Yuk, ngobrol lewat email!' : text);
       nextTalk = t + 5.5; act = move; actEnd = t + 2.6; nextAct = actEnd + rand(1.5, 3);
       if (reduceMotion) return;
       if (move === 'hop' || power) { hop(power || 430); mood(move === 'santai' ? '' : 'happy'); }
@@ -480,6 +548,9 @@
       const minY = Math.min(0, 108 - homeTop);
       const px = vx, py = vy;
       let rot = 0, armL = 4, armR = -4, legL = 0, legR = 0, head = Math.sin(t * 0.9) * 2.5 + Math.sin(t * 0.37) * 2, squash = Math.sin(t * 2.3) * 0.014;
+      wandOp = 0;
+      petScore = Math.max(0, petScore - 150 * dt);
+      const petting = t < petUntil && mode === 'idle';
 
       if (mode === 'held') {
         const nx = clamp(pointer.x - grab.x, minX, maxX), ny = clamp(pointer.y - grab.y, minY, 0);
@@ -507,6 +578,33 @@
             else { mode = 'idle'; until = t + 1; }
           }
         }
+      } else if (mode === 'tour') {
+        const mr = tourTarget();
+        if (!mr) { mode = 'walk'; y = 0; }
+        else {
+          const goalCx = clamp(mr.right + 260, r.width / 2 + 8, document.documentElement.clientWidth - r.width / 2 - 8);
+          const tx = clamp(goalCx - (homeLeft + r.width / 2), minX, maxX), dx = tx - x;
+          if (tourStage === 0) {
+            if (!tourDx0) tourDx0 = Math.abs(dx) || 1;
+            const spd = tourGreet ? clamp(tourDx0 / 4.2, 90, 260) : 260;
+            x += clamp(dx, -spd * dt, spd * dt);
+            if (tourGreet && !tourSaid2 && t - tourStart > 2.1) { tourSaid2 = true; say('Aku bikin sendiri, lho!'); }
+            // di perjalanan cukup berjalan biasa
+            const s = Math.sin(t * 11);
+            rot = s * 4 + Math.sign(dx) * 3; legL = s * 24; legR = -s * 24; armL = 10 - s * 20; armR = -10 - s * 20;
+            squash = Math.abs(s) * 0.03; glanceX = Math.sign(dx) * 5; glanceY = 0;
+            if (Math.abs(dx) < 1.5) { tourStage = 1; tourAt = t; say('Ini email dan kontakku, hubungi aku ya!'); }
+          } else {
+            x += dx * Math.min(1, dt * 4);
+            // sampai di email: menunjuk sambil melompat-lompat di tempat
+            const hopY = Math.abs(Math.sin((t - tourAt) * Math.PI * 1.6));
+            y = -hopY * 46;
+            armL = 128 + Math.sin(t * 7) * 6; armR = -12 - 55 * hopY; legL = 14 * hopY; legR = -14 * hopY;
+            head = -4 + Math.sin(t * 3) * 2; squash = 0.09 * Math.pow(1 - hopY, 5) - 0.03 * hopY; glanceX = -5; glanceY = -4;
+            if (t - tourAt > 4.8) { y = 0; mode = 'walk'; mood(''); nextTalk = t + 6; nextAct = t + 3; }
+          }
+          if (mode === 'tour') mood(tourStage ? 'happy' : '');
+        }
       } else if (mode === 'dizzy') {
         head = Math.sin(t * 7) * 11; rot = Math.sin(t * 3.5) * 4; squash = 0.07; armL = 16; armR = -16;
         if (t > until) { mode = 'walk'; mood(''); say('Balik dulu, ya.'); }
@@ -521,23 +619,47 @@
         // diam: berdiri santai, sesekali melakukan sesuatu secara acak
         rot = Math.sin(t * 0.8) * 1.3;
         armL += Math.sin(t * 1.5) * 3; armR += Math.sin(t * 1.3 + 1) * 3;
-        if (full && t > nextTalk) talk();
-        else if (t > nextAct) {
-          const acts = full ? ['wave', 'wave', 'look', 'tilt', 'hop'] : ['look', 'tilt'];
+        if (asleep) { nextTalk = t + 3; nextAct = t + 3; }
+        else if (full && t > nextTalk && !petting) talk();
+        else if (t > nextAct && !petting) {
+          const acts = full ? ['wave', 'wave', 'look', 'tilt', 'hop', 'bubble'] : ['look', 'tilt'];
           act = nextAct < 2 && full ? 'wave' : acts[Math.floor(Math.random() * acts.length)];
-          actEnd = t + rand(1.5, 2.2); nextAct = actEnd + rand(1.4, 3.6);
+          actStart = t; actEnd = t + (act === 'bubble' ? 4.6 : rand(1.5, 2.2)); nextAct = actEnd + rand(1.4, 3.6);
+          if (act === 'bubble') { say('Fuuuh~'); glanceX = 4; glanceY = 2; }
           glanceX = rand(-5, 5); glanceY = rand(-2, 3);
           if (act === 'hop') hop(330);
         }
+        if (petting) { head += petLean * 9 + Math.sin(t * 5) * 2.5; squash += 0.02; armL = 10; armR = -10; }
         if (t < actEnd) {
           if (act === 'wave') { armR = -112 + Math.sin(t * 11) * 17; head += 6; rot -= 2; }
           if (act === 'tilt') head += 11;
           if (act === 'flex') { armL = 118 + Math.sin(t * 9) * 9; armR = -118 - Math.sin(t * 9) * 9; squash -= 0.03; }
+          if (act === 'bubble') {
+            const p = t - actStart;
+            wandOp = clamp(Math.min(p / 0.35, (4.6 - p) / 0.35), 0, 1);
+            armR = -150 + Math.sin(t * 7) * 2.5; head -= 3;
+            if (p > 0.45 && p < 3.8 && t > nextBub && full) {
+              const wr = part.wand.getBoundingClientRect();
+              for (let n = 0, c = Math.random() < 0.25 ? 2 : 1; n < c; n++) {
+                const d = document.createElement('div');
+                const size = rand(18, 44);
+                d.className = 'soap-bubble';
+                d.style.width = d.style.height = size.toFixed(0) + 'px';
+                soapLayer.appendChild(d);
+                const dir = Math.random() < 0.5 ? -1 : 1;
+                bubs.push(d._b = { d, x: wr.left + wr.width * 0.25, y: wr.top + wr.height * 0.35, vx: dir * rand(50, 190), vy: rand(-130, -25), age: 0, life: rand(6, 10), ph: rand(0, 6.3) });
+              }
+              nextBub = t + rand(0.28, 0.5);
+            }
+          }
           if (act === 'santai') { head = 7 + Math.sin(t * 1.6) * 6; armL = 8; armR = -8; squash += 0.035; }
         }
-        if (mode === 'idle' && t > until) mood(t < actEnd && (act === 'wave' || act === 'flex') ? 'happy' : '');
+        if (mode === 'idle' && t > until) mood(t < actEnd && (act === 'wave' || act === 'flex') ? 'happy' : (act === 'bubble' && t < actEnd && t - actStart > 0.35 && t - actStart < 4.0) ? 'bubble' : '');
       }
 
+      if (asleep && mode === 'idle') {
+        mood('sleep'); head = 16 + Math.sin(t * 0.8) * 2; armL = 6; armR = -6; squash = Math.sin(t * 1.3) * 0.018; rot = 1.5;
+      } else if (mode === 'idle' && petting) mood('pet');
       const J = joints;
       if (mode === 'fly') { J.rot.d *= Math.exp(-dt * 0.5); J.rot.v += J.rot.d * dt; } else step(J.rot, rot, dt);
       const ax = clamp((vx - px) / dt, -9000, 9000), sway = clamp(-vx * 0.02 - ax * 0.002, -26, 26);
@@ -574,6 +696,30 @@
       turn(part.bow, J.bow.v, 170, 50);
       turn(part.armL, J.armL.v, 86, 182); turn(part.armR, J.armR.v, 156, 182);
       turn(part.legL, J.legL.v, 105, 228); turn(part.legR, J.legR.v, 138, 228);
+      if (petting && full && part.hearts && t > nextHeart) {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.innerHTML = '<path d="M0 .38C-1-.2-.5-1 0-.5.5-1 1-.2 0 .38Z" fill="#ff7aa2"/>';
+        part.hearts.appendChild(g);
+        hearts.push({ g, x: 122 + rand(-38, 38), y: 34 + rand(-8, 8), vx: rand(-12, 12), vy: rand(-48, -28), r: rand(6, 10), age: 0, life: 1.5 });
+        nextHeart = t + rand(0.18, 0.35);
+      }
+      for (let n = hearts.length - 1; n >= 0; n--) {
+        const b = hearts[n]; b.age += dt; b.x += b.vx * dt; b.y += b.vy * dt;
+        b.g.setAttribute('transform', `translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) scale(${(b.r * Math.min(b.age / 0.2, 1)).toFixed(2)})`);
+        b.g.setAttribute('opacity', Math.max(0, 1 - b.age / b.life).toFixed(2));
+        if (b.age > b.life) { b.g.remove(); hearts.splice(n, 1); }
+      }
+      if (part.wand) part.wand.setAttribute('opacity', wandOp.toFixed(2));
+      for (let n = bubs.length - 1; n >= 0; n--) {
+        const b = bubs[n]; b.age += dt;
+        b.vx *= 1 - 0.3 * dt; b.vy -= 6 * dt;
+        b.x += (b.vx + Math.sin(b.age * 2.2 + b.ph) * 24) * dt; b.y += (b.vy + Math.cos(b.age * 1.7 + b.ph) * 10) * dt;
+        const grow = Math.min(b.age / 0.35, 1), over = b.age - b.life;
+        const k = over > 0 ? 1 + over * 2.5 : 1;
+        b.d.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) translate(-50%, -50%) scale(${(grow * k).toFixed(3)})`;
+        b.d.style.opacity = (over > 0 ? Math.max(0, 1 - over / 0.12) : 1).toFixed(2);
+        if (over > 0.12 || b.y < -90 || b.x < -90 || b.x > window.innerWidth + 90) { b.d.remove(); bubs.splice(n, 1); }
+      }
       part.eyes.setAttribute('transform', `translate(${J.ex.v.toFixed(2)} ${J.ey.v.toFixed(2)})`);
       part.blink.setAttribute('transform', `translate(0 119) scale(1 ${lid}) translate(0 -119)`);
       part.brows.setAttribute('transform', `translate(${(J.ex.v * 0.4).toFixed(2)} ${mode === 'held' || mode === 'fly' ? -5 : (J.ey.v * 0.4).toFixed(2)})`);
@@ -589,9 +735,14 @@
       el.classList.toggle('is-in', on);
       if (on && !running && !reduceMotion) {
         running = true; last = performance.now(); say(bubble ? bubble.textContent : '');
-        if (full && mode === 'idle') { y = -70; mode = 'hop'; vy = 0; }
+        if (full && mode === 'idle' && asleep) { say('Zzz…'); }
+        else if (full && mode === 'idle') {
+          // begitu kelihatan, langsung meniup gelembung, baru setelah itu menyapa
+          act = 'bubble'; actStart = t; actEnd = t + 4.6; nextAct = actEnd + 2; nextTalk = actEnd + 0.2; until = 0;
+          say('Fuuuh~'); glanceX = 4; glanceY = 2;
+        }
         cancelAnimationFrame(frame); frame = requestAnimationFrame(loop);
-      } else if (!on && mode !== 'held' && mode !== 'fly') running = false;
+      } else if (!on && mode !== 'held' && mode !== 'fly') { running = false; bubs.splice(0).forEach((b) => { b.d.style.transition = 'opacity .4s'; b.d.style.opacity = '0'; setTimeout(() => b.d.remove(), 450); }); }
     };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((es) => setVisible(es[es.length - 1].isIntersecting), { threshold: 0.05 }).observe(full ? el.parentElement.querySelector('.contact-info') || el : el);
@@ -600,7 +751,7 @@
 
     if (full && !reduceMotion) {
       el.addEventListener('pointerdown', (e) => {
-        if (e.button) return;
+        if (e.button || asleep) return;
         const r = el.getBoundingClientRect();
         grab = { x: e.clientX - x, y: e.clientY - y, sx: e.clientX, sy: e.clientY, id: e.pointerId };
         dragged = false; samples = [];
@@ -633,8 +784,30 @@
       window.addEventListener('pointercancel', release);
     }
 
+    // dielus: kursor digosok-gosok di kepala tanpa menekan tombol, dia senang
+    let petPX = null, petPY = null;
+    el.addEventListener('pointerleave', () => { petPX = null; });
+    el.addEventListener('pointermove', (e) => {
+      // jarak gerak dihitung sendiri, karena Safari tidak mengisi movementX/movementY
+      const pdx = petPX === null ? 0 : e.clientX - petPX, pdy = petPX === null ? 0 : e.clientY - petPY;
+      petPX = e.clientX; petPY = e.clientY;
+      if (asleep || reduceMotion || e.pointerType === 'touch' || grab || (e.buttons & 1)) return;
+      const r = el.getBoundingClientRect();
+      if (!r.width) return;
+      const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+      const onHead = u > 0.2 && u < 0.8 && v > (full ? 0.04 : 0.1) && v < (full ? 0.58 : 1);
+      if (!onHead) { petScore = Math.max(0, petScore - 8); return; }
+      petScore += Math.min(Math.hypot(pdx, pdy), 60);
+      petLean = clamp((u - 0.5) * 3, -1, 1);
+      if (petScore > 110) {
+        if (t >= petUntil && full) { const l = ['Yeay, seneng banget!']; say(l[petLine++ % l.length]); }
+        petUntil = t + 1.1;
+      }
+    });
+
     // diklik: melompat kecil, lalu ganti sapaan
     el.addEventListener('click', () => {
+      if (asleep) return;
       if (dragged) { dragged = false; return; }
       if (full) {
         if (mode !== 'idle' && !reduceMotion) return;
@@ -645,6 +818,132 @@
         ], { duration: 1100, easing: 'cubic-bezier(.4,0,.2,1)' });
       }
     });
+  });
+
+  /* ---------- Chubby pemandu: mengintip dari tepi layar saat scroll ---------- */
+  (() => {
+    const src = document.querySelector('.chubby-full svg');
+    if (!src || reduceMotion || !window.matchMedia('(min-width: 900px)').matches) return;
+    const guide = document.createElement('div');
+    guide.className = 'chubby-guide';
+    guide.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('div');
+    box.className = 'chubby-guide-box';
+    const bubble = document.createElement('span');
+    bubble.className = 'chubby-guide-bubble';
+    const svg = src.cloneNode(true);
+    svg.querySelector('defs')?.remove();
+    box.appendChild(svg);
+    guide.append(box, bubble);
+    document.body.appendChild(guide);
+    const arm = svg.querySelector('[data-p=armR]');
+    let raf = 0, hideTimer = 0;
+    const wave = (ms) => {
+      cancelAnimationFrame(raf);
+      const end = performance.now() + ms;
+      const f = (now) => {
+        if (now >= end) { arm.removeAttribute('transform'); return; }
+        arm.setAttribute('transform', `rotate(${(-112 + Math.sin(now / 90) * 17).toFixed(1)} 156 182)`);
+        raf = requestAnimationFrame(f);
+      };
+      raf = requestAnimationFrame(f);
+    };
+    const lines = {
+      tentang: 'Kenalan dulu, ya!',
+      keahlian: 'Ini skill andalanku!',
+      pelatihan: '11 sertifikat Dicoding, lho!',
+      pengalaman: 'Lihat proyek-proyekku, yuk!',
+      organisasi: 'Aku aktif berorganisasi juga!'
+    };
+    const show = (id, custom) => {
+      const text = custom || lines[id];
+      clearTimeout(hideTimer);
+      if (!text) { guide.classList.remove('is-on', 'is-talk'); return; }
+      bubble.textContent = text;
+      bubble.classList.toggle('is-long', text.length > 36);
+      guide.classList.add('is-on', 'is-talk');
+      wave(1800);
+      hideTimer = setTimeout(() => guide.classList.remove('is-talk'), custom ? 4500 : 4200);
+    };
+    // info penting tiap proyek, muncul saat kursor berhenti di kartunya
+    const tips = [
+      [/Just Friends/i, 'React + Vite, ada asisten AI!'],
+      [/HRIS/i, 'Laravel + Firebird, ada grafik!'],
+      [/Employee Self Service/i, 'Presensi, cuti, lembur, approval!'],
+      [/Connect\.in/i, 'Aku desain UI/UX-nya di Figma!'],
+      [/BosBis/i, 'Prototipe app bus, dari riset!']
+    ];
+    document.querySelectorAll('.timeline-card').forEach((card) => {
+      const name = card.querySelector('.timeline-company')?.textContent || '';
+      const tip = (tips.find(([re]) => re.test(name)) || [])[1];
+      if (!tip) return;
+      let dwell = 0;
+      card.addEventListener('mouseenter', () => { dwell = setTimeout(() => show('', tip), 500); });
+      card.addEventListener('mouseleave', () => clearTimeout(dwell));
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(e.target.id); }), { rootMargin: '-45% 0px -45% 0px' });
+      [...Object.keys(lines), 'top', 'kontak'].forEach((id) => { const n = document.getElementById(id); if (n) io.observe(n); });
+    }
+  })();
+
+  /* ---------- Gelembung sabun pengintai: makin ke bawah makin sering lewat ---------- */
+  if (!reduceMotion) {
+    const amb = [];
+    let ambRaf = 0, ambLast = 0;
+    const ambStep = (now) => {
+      const dt = Math.min((now - ambLast) / 1000, 0.05); ambLast = now;
+      for (let n = amb.length - 1; n >= 0; n--) {
+        const b = amb[n]; b.age += dt;
+        b.x += (b.vx + Math.sin(b.age * 1.8 + b.ph) * 20) * dt; b.y += b.vy * dt;
+        if (b.pop !== undefined) b.pop += dt;
+        const sc = b.pop === undefined ? 1 : 1 + b.pop * 2.5;
+        b.d.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) translate(-50%, -50%) scale(${sc.toFixed(3)})`;
+        b.d.style.opacity = (b.pop === undefined ? Math.min(b.age / 0.6, 1) : Math.max(0, 1 - b.pop / 0.12)).toFixed(2);
+        if (b.y < -60 || (b.pop !== undefined && b.pop > 0.12)) { b.d.remove(); amb.splice(n, 1); }
+      }
+      ambRaf = amb.length ? requestAnimationFrame(ambStep) : 0;
+    };
+    setInterval(() => {
+      if (document.hidden || window.matchMedia('(prefers-color-scheme: dark)').matches || amb.length >= 4) return;
+      // kalau Chubby footer sudah kelihatan, gelembung hanya keluar dari tongkatnya
+      const ch = document.querySelector('.chubby-full')?.getBoundingClientRect();
+      if (ch && ch.width && ch.top < window.innerHeight - 20 && ch.bottom > 0) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      const prog = window.scrollY / max;
+      if (prog < 0.18 || Math.random() > clamp((prog - 0.1) * 1.0, 0, 0.75)) return;
+      const d = document.createElement('div');
+      const size = rand(16, 40);
+      d.className = 'soap-bubble';
+      d.style.width = d.style.height = size.toFixed(0) + 'px';
+      d.style.opacity = '0';
+      soapLayer.appendChild(d);
+      const home = document.querySelector('.chubby-full')?.getBoundingClientRect();
+      const cx = home && home.width ? home.left + home.width / 2 : window.innerWidth * 0.75;
+      amb.push(d._b = { amb: true, d, x: clamp(cx + rand(-170, 170), 20, window.innerWidth - 20), y: window.innerHeight + 40, vx: rand(-18, 18), vy: -rand(45, 85), age: 0, ph: rand(0, 6.3) });
+      if (!ambRaf) { ambLast = performance.now(); ambRaf = requestAnimationFrame(ambStep); }
+    }, 1800);
+  }
+
+  /* ---------- Angka yang berhitung naik saat terlihat ---------- */
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const to = parseFloat(el.dataset.count), suffix = el.dataset.suffix || '', dec = (el.dataset.count.split('.')[1] || '').length;
+    const fmt = (v) => v.toFixed(dec) + suffix;
+    el.textContent = fmt(0);
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1500;
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(to * e);
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(to);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(el);
   });
 
   /* ---------- Contact form (mailto handoff, no backend) ---------- */
