@@ -351,6 +351,8 @@
       targetY = e.clientY;
       if (!activated) {
         activated = true;
+        document.documentElement.classList.add('has-tag');
+        curX = targetX; curY = targetY;
         cursorTag.classList.add('is-active');
       }
     });
@@ -359,12 +361,12 @@
     window.addEventListener('mouseenter', () => { if (activated) cursorTag.classList.add('is-active'); });
 
     const raf = () => {
-      const follow = handMode ? 0.6 : 0.18;
+      const follow = 0.6;
       curX += (targetX - curX) * follow;
       curY += (targetY - curY) * follow;
       cursorTag.style.transform = handMode
         ? `translate(${curX - 24}px, ${curY - 23}px)`
-        : `translate(${curX + 14}px, ${curY + 10}px)`;
+        : `translate(${curX - 2}px, ${curY - 2}px)`;
       requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);

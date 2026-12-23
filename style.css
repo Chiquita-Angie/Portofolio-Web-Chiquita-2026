@@ -645,8 +645,7 @@ h1,h2,h3,p,dl,dd{ margin:0; }
   will-change:transform;
 }
 .cursor-tag.is-active{ opacity:1; }
-/* panah bawaan laptop saja yang dipakai; panah kustom disembunyikan supaya tidak dobel */
-.cursor-arrow{ display:none; }
+.cursor-arrow{ filter:drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
 .cursor-hand{ display:none; filter:drop-shadow(0 2px 4px rgba(60,30,20,.35)); }
 .hand-closed, .is-grabbing .hand-open{ display:none; }
 .is-grabbing .hand-closed{ display:inline; }
@@ -654,11 +653,14 @@ h1,h2,h3,p,dl,dd{ margin:0; }
 .is-hand .cursor-arrow, .is-grabbing .cursor-label{ display:none; }
 .is-hand .cursor-label{ border-radius:var(--radius-full); }
 @keyframes hand-in{ from{ transform:scale(.4) rotate(-25deg); } }
+/* kursor bawaan laptop disembunyikan; hanya panah berwarna yang tampil */
+html.has-tag, html.has-tag *{ cursor:none !important; }
+html.has-tag input, html.has-tag textarea{ cursor:text !important; }
 html.has-hand, html.has-hand .chubby{ cursor:none; }
 .cursor-label{
   font-family:var(--font-sans); font-size:12px; font-weight:600;
   background:var(--cursor-color); color:var(--color-on-primary);
-  padding:3px 9px 4px; border-radius:var(--radius-full);
+  padding:3px 9px 4px; border-radius:0 var(--radius-full) var(--radius-full) var(--radius-full);
   white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.18);
 }
 
