@@ -412,6 +412,95 @@ h1,h2,h3,p,dl,dd{ margin:0; }
   .timeline-marker::before{ margin-left:0; }
 }
 
+/* --- daftar sertifikat (kartu Asah) --- */
+.cert-list{ margin-top:var(--space-lg); padding-top:var(--space-lg); border-top:1px solid var(--color-hairline); }
+.cert-title{ font-weight:600; margin:0; }
+.cert-group{ color:#6b6b6b; margin:var(--space-md) 0 var(--space-xs); }
+.cert-chips{ gap:var(--space-sm) var(--space-md); }
+.cert-chip{
+  display:inline-block; font-size:14px; text-decoration:none;
+  transition:transform .35s cubic-bezier(.34,1.8,.64,1), box-shadow .25s ease;
+}
+.cert-chips li:nth-child(3n+1) .cert-chip{ transform:rotate(-2deg); }
+.cert-chips li:nth-child(3n+2) .cert-chip{ transform:rotate(1.5deg); }
+.cert-chips li:nth-child(3n) .cert-chip{ transform:rotate(-1deg); }
+.cert-navy .cert-chip{ background:var(--color-primary); color:var(--color-on-primary); }
+.cert-sky .cert-chip{ background:var(--color-accent-magenta); color:var(--color-ink); }
+.cert-cream .cert-chip{ background:var(--color-block-cream); color:var(--color-ink); }
+.cert-chips li .cert-chip:hover, .cert-chips li .cert-chip:focus-visible{
+  transform:translateY(-4px) rotate(0) scale(1.05); box-shadow:0 8px 18px rgba(6,44,128,.22);
+}
+
+/* stiker "11 sertifikat" + confetti */
+.cert-card{ position:relative; }
+.cert-sticker{
+  position:absolute; top:-34px; right:28px; width:116px; height:116px; z-index:2;
+  padding:0; border:0; background:none; color:var(--color-primary); cursor:pointer;
+  transform:rotate(10deg); transition:transform .4s cubic-bezier(.34,1.8,.64,1);
+}
+.cert-sticker:hover{ transform:rotate(-6deg) scale(1.08); }
+.cert-sticker:active{ transform:rotate(-6deg) scale(.94); }
+.cert-sticker svg{ position:absolute; inset:0; width:100%; height:100%; animation:cert-spin 24s linear infinite; }
+.cert-sticker-text{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:var(--color-on-primary); font:500 12px/1.2 var(--font-sans);
+}
+.cert-sticker-text strong{ font-size:36px; line-height:1; font-weight:700; }
+@keyframes cert-spin{ to{ transform:rotate(360deg); } }
+.asah-logo{ transition:transform .7s cubic-bezier(.34,1.5,.64,1); }
+.cert-card:hover .asah-logo{ transform:rotate(180deg); }
+.confetti{ position:absolute; z-index:3; pointer-events:none; width:9px; height:14px; border-radius:2px; }
+
+@media (max-width:640px){
+  .cert-sticker{ width:92px; height:92px; top:-22px; right:12px; }
+  .cert-sticker-text{ font-size:10px; }
+  .cert-sticker-text strong{ font-size:28px; }
+}
+
+/* --- animasi halaman --- */
+.scroll-progress{
+  position:fixed; inset:0 0 auto 0; height:3px; z-index:1000; pointer-events:none;
+  background:var(--color-accent-magenta); transform:scaleX(0); transform-origin:left;
+}
+.title-mask{ display:block; overflow:hidden; padding-block:.06em; margin-block:-.06em; }
+.title-mask + br{ display:none; }
+.title-line{ display:block; }
+.scrub-word{ transition:opacity .25s linear; }
+
+/* latar hero: cahaya biru & krem bergerak pelan */
+.hero{ position:relative; isolation:isolate; overflow:hidden; }
+.hero::before, .hero::after{
+  content:""; position:absolute; z-index:-1; border-radius:var(--radius-full); pointer-events:none;
+  width:min(620px,90vw); aspect-ratio:1;
+}
+.hero::before{
+  top:-12%; right:-8%; background:radial-gradient(circle, rgba(79,185,252,.38), transparent 68%);
+  animation:drift-a 14s ease-in-out infinite alternate;
+}
+.hero::after{
+  bottom:-18%; left:-10%; background:radial-gradient(circle, rgba(240,226,130,.5), transparent 68%);
+  animation:drift-b 18s ease-in-out infinite alternate;
+}
+@keyframes drift-a{ to{ transform:translate(-45%,28%) scale(1.2); } }
+@keyframes drift-b{ to{ transform:translate(55%,-30%) scale(1.15); } }
+
+/* kemunculan bagian: lebih jauh dan lebih halus */
+.color-block.reveal, .timeline-item.reveal{ transition:opacity .9s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
+.color-block.reveal:not(.is-visible){ transform:translateY(70px) scale(.94); }
+.timeline-item.reveal:not(.is-visible){ transform:translateY(80px) scale(.97); }
+
+@media (hover:hover){
+  .pricing-card.timeline-card:hover, .org-card:hover{
+    background-image:radial-gradient(circle 280px at var(--mx,50%) var(--my,50%), rgba(79,185,252,.2), transparent);
+  }
+}
+#photoFrame{ transition:transform .25s ease-out; }
+.timeline::after{
+  content:""; position:absolute; left:11px; top:8px; bottom:8px; width:1.5px;
+  background:var(--color-primary); transform:scaleY(var(--timeline-progress,0)); transform-origin:top;
+}
+@media (max-width:640px){ .timeline::after{ left:5px; } }
+
 /* =========================================================
    Education
    ========================================================= */
@@ -557,6 +646,14 @@ h1,h2,h3,p,dl,dd{ margin:0; }
 }
 .cursor-tag.is-active{ opacity:1; }
 .cursor-arrow{ filter:drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.cursor-hand{ display:none; filter:drop-shadow(0 2px 4px rgba(60,30,20,.35)); }
+.hand-closed, .is-grabbing .hand-open{ display:none; }
+.is-grabbing .hand-closed{ display:inline; }
+.is-hand .cursor-hand{ display:block; flex:none; animation:hand-in .25s cubic-bezier(.2,1.5,.4,1); }
+.is-hand .cursor-arrow, .is-grabbing .cursor-label{ display:none; }
+.is-hand .cursor-label{ border-radius:var(--radius-full); }
+@keyframes hand-in{ from{ transform:scale(.4) rotate(-25deg); } }
+html.has-hand, html.has-hand .chubby{ cursor:none; }
 .cursor-label{
   font-family:var(--font-sans); font-size:12px; font-weight:600;
   background:var(--cursor-color); color:var(--color-on-primary);
@@ -567,3 +664,94 @@ h1,h2,h3,p,dl,dd{ margin:0; }
 @media (pointer:coarse), (hover:none){
   .cursor-tag{ display:none; }
 }
+
+/* =========================================================
+   Gambar tampilan proyek
+   ========================================================= */
+.project-shot{
+  display:block; overflow:hidden; border-radius:var(--radius-md);
+  aspect-ratio:16/10; box-shadow:0 0 0 1px var(--color-hairline);
+}
+.project-shot img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.16,1,.3,1); }
+@media (hover:hover){ .has-shot:hover .project-shot img{ transform:scale(1.05); } }
+@media (min-width:961px){
+  .has-shot{ display:grid; grid-template-columns:1fr 42%; grid-template-rows:auto 1fr; column-gap:var(--space-xl); }
+  .has-shot .project-shot{ grid-column:2; grid-row:1 / span 2; align-self:center; }
+}
+@media (max-width:960px){ .has-shot .project-shot{ margin-top:var(--space-md); } }
+
+/* =========================================================
+   Rapikan tampilan HP
+   ========================================================= */
+.timeline-card-head > div:last-child{ min-width:0; }
+.timeline-item > *{ min-width:0; }
+@media (max-width:640px){
+  .container{ padding-inline:20px; }
+  .hero-inner{ padding-inline:20px !important; }
+  .hero-title{ font-size:clamp(36px,11.4vw,48px) !important; }
+  .text-body-lg{ font-size:17px; line-height:1.5; }
+  .text-body-sm{ font-size:15px; }
+  .text-eyebrow{ font-size:14px; }
+  .text-card-title{ font-size:19px; line-height:1.35; }
+  .color-block{ padding:var(--space-lg) var(--space-md); border-radius:20px; }
+
+  .hero-actions{ display:grid; grid-template-columns:1fr 1fr; margin-bottom:0; }
+  .hero-actions .btn{ font-size:17px; min-height:48px; }
+
+  /* garis timeline di kiri, kartu di kanannya */
+  .timeline-item{ padding-left:28px; gap:var(--space-sm); }
+  .timeline-marker{ margin-left:-28px; gap:19px; }
+  .timeline-item > a, .timeline-item > div:last-child{ margin-bottom:var(--space-xs) !important; }
+  .pricing-card.timeline-card{ padding:var(--space-md); border-radius:18px; }
+  .timeline-card-head{ flex-wrap:nowrap; }
+  .timeline-company{ font-size:14px; }
+
+  .chip-list{ gap:var(--space-xs); }
+  .chip{ font-size:14px; }
+  .contact-row{ min-height:44px; overflow-wrap:anywhere; }
+  .footer-col a{ padding-block:6px; }
+
+  /* stiker 11 tidak menutupi judul kartu */
+  .cert-card{ padding-top:56px !important; }
+  .cert-sticker{ top:-38px; }
+}
+
+/* =========================================================
+   Karakter chubby (gerakannya diatur di script.js)
+   ========================================================= */
+.has-peek, #kontak{ position:relative; }
+main{ overflow-x:clip; }
+.chubby{ position:absolute; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+.chubby svg{ display:block; width:100%; height:auto; overflow:visible; }
+.chubby:focus-visible{ outline:2px solid var(--color-primary); outline-offset:4px; border-radius:16px; }
+
+.chubby-peek{ right:clamp(24px,8vw,96px); bottom:100%; width:142px; overflow:hidden; }
+.chubby-peek svg{ transform:translateY(101%); transition:transform .9s cubic-bezier(.2,1.3,.4,1) .7s; }
+.chubby-peek.is-in svg{ transform:none; }
+
+.chubby-full{ right:max(64px, calc(50% - 500px)); bottom:-4px; width:200px; z-index:5; cursor:grab; touch-action:none; }
+.chubby-full.is-held{ cursor:grabbing; }
+.chubby-full svg{ opacity:0; transition:opacity .3s; }
+.chubby-full.is-in svg{ opacity:1; }
+.chubby-bubble{
+  position:absolute; left:50%; bottom:calc(100% + 4px); white-space:nowrap; pointer-events:none;
+  padding:9px 16px; border-radius:20px 18px 21px 6px;
+  background:var(--color-primary); color:#fff; font-family:inherit; font-size:15px; line-height:1.3;
+  opacity:0; transform:translateX(calc(-50% + var(--bx,0px))) scale(.6);
+  transition:opacity .25s ease, scale .3s;
+}
+.chubby-full.is-in .chubby-bubble{ opacity:1; transform:translateX(calc(-50% + var(--bx,0px))); }
+
+/* ekspresi wajah */
+.eyes-dizzy, .mouth-open, .mouth-oh, .mouth-wobble{ display:none; }
+.chubby:is([data-mood=happy],[data-mood=fly],[data-mood=held],[data-mood=dizzy]) .mouth-smile{ display:none; }
+.chubby:is([data-mood=happy],[data-mood=fly]) .mouth-open{ display:inline; }
+.chubby[data-mood=held] .mouth-oh{ display:inline; }
+.chubby[data-mood=dizzy] :is(.mouth-wobble,.eyes-dizzy){ display:inline; }
+.chubby[data-mood=dizzy] .eyes-open{ display:none; }
+
+@media (max-width:860px){
+  #kontak{ padding-bottom:260px; }
+  .chubby-full{ right:84px; width:160px; }
+}
+@media (max-width:640px){ .chubby-peek{ width:106px; right:20px; } }
